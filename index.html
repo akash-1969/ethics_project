@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Importance of Following Traffic Rules</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #ef4444;
+      --border: #dbe3f0;
+      --success: #16a34a;
+      --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 249, 252, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(219, 227, 240, 0.9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .hero-card .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e8f0ff;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .hero-card li {
+      padding: 12px 14px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 70ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-box {
+      background: #f9fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 140px;
+    }
+
+    .info-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .highlight {
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+      margin: 16px 0;
+      color: var(--text);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .examples {
+      display: grid;
+      gap: 14px;
+    }
+
+    .example-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fcfdff;
+    }
+
+    .badge {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e8f0ff;
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .example-item h4 {
+      margin-bottom: 4px;
+    }
+
+    .example-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quiz {
+      display: grid;
+      gap: 16px;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fbfdff;
+    }
+
+    .quiz-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: white;
+      transition: 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: #f4f8ff;
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: #edf4ff;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .score-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: #eefcf3;
+      border: 1px solid #cdeed8;
+      color: #14532d;
+      font-weight: 700;
+      display: none;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Traffic Rules & Ethics</div>
+      <nav class="nav-links">
+        <a href="#intro">Introduction</a>
+        <a href="#importance">Importance</a>
+        <a href="#ethics">Ethics</a>
+        <a href="#examples">Examples</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Importance of Following Traffic Rules</h1>
+          <p>
+            A simple, interactive website for an Ethics and Values presentation.
+            It explains why traffic rules matter, how they connect to responsibility,
+            and ends with a quick quiz.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#intro">Start Learning</a>
+            <a class="btn btn-secondary" href="#quiz">Take the Quiz</a>
+          </div>
+
+          <div class="highlight">
+            “Rules are for protection, not restriction.”
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="pill">Key Idea</div>
+          <strong>Traffic rules are not just legal rules.</strong>
+          <ul>
+            <li>They protect lives.</li>
+            <li>They reduce accidents.</li>
+            <li>They show discipline and civic sense.</li>
+            <li>They create safer roads for everyone.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="intro">
+      <div class="container section-card">
+        <h2 class="section-title">Introduction</h2>
+        <p class="section-subtitle">
+          Traffic rules are guidelines that help vehicles and pedestrians move safely and
+          in an orderly way. They are created to prevent confusion, reduce accidents,
+          and maintain discipline on the road.
+        </p>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <h3>What are they?</h3>
+            <p>Rules like signals, speed limits, lane discipline, and pedestrian crossings.</p>
+          </div>
+          <div class="info-box">
+            <h3>Why do they exist?</h3>
+            <p>To protect human life, prevent chaos, and keep traffic moving smoothly.</p>
+          </div>
+          <div class="info-box">
+            <h3>Who must follow them?</h3>
+            <p>Everyone on the road: drivers, riders, cyclists, and pedestrians.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="importance">
+      <div class="container section-card">
+        <h2 class="section-title">Why Following Traffic Rules is Important</h2>
+        <p class="section-subtitle">
+          Following traffic rules is not only about avoiding fines. It directly affects safety,
+          efficiency, and the overall order of society.
+        </p>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <h3>Safety</h3>
+            <p>Protects drivers, passengers, pedestrians, and children from danger.</p>
+          </div>
+          <div class="info-box">
+            <h3>Order</h3>
+            <p>Prevents confusion at signals, crossings, intersections, and highways.</p>
+          </div>
+          <div class="info-box">
+            <h3>Efficiency</h3>
+            <p>Reduces traffic jams, saves time, and improves movement across roads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethics">
+      <div class="container section-card">
+        <h2 class="section-title">Ethical Perspective</h2>
+        <p class="section-subtitle">
+          From an ethics and values point of view, obeying traffic rules shows responsibility,
+          self-control, and respect for other people’s lives.
+        </p>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <h3>Responsibility</h3>
+            <p>A responsible citizen follows rules not because of fear, but because it is right.</p>
+          </div>
+          <div class="info-box">
+            <h3>Respect for life</h3>
+            <p>Every life matters, and careless driving can harm innocent people.</p>
+          </div>
+          <div class="info-box">
+            <h3>Self-discipline</h3>
+            <p>Good values are visible in daily actions, especially when no one is watching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container section-card">
+        <h2 class="section-title">Consequences of Breaking Rules</h2>
+        <p class="section-subtitle">
+          Ignoring traffic rules can lead to serious personal, social, and legal consequences.
+        </p>
+
+        <div class="grid-3">
+          <div class="info-box">
+            <h3>Accidents</h3>
+            <p>Violations like overspeeding and signal jumping can cause crashes and injuries.</p>
+          </div>
+          <div class="info-box">
+            <h3>Legal penalties</h3>
+            <p>Fines, license issues, and other punishments can follow rule-breaking.</p>
+          </div>
+          <div class="info-box">
+            <h3>Emotional loss</h3>
+            <p>One mistake can affect families, friends, and entire communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="container section-card">
+        <h2 class="section-title">Real-Life Examples</h2>
+        <p class="section-subtitle">
+          These everyday examples show how small mistakes can create major problems on the road.
+        </p>
+
+        <div class="examples">
+          <div class="example-item">
+            <div class="badge">1</div>
+            <div>
+              <h4>Not wearing a helmet</h4>
+              <p>Can lead to severe head injuries in case of a fall or collision.</p>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="badge">2</div>
+            <div>
+              <h4>Overspeeding</h4>
+              <p>Reduces control over the vehicle and increases the chance of accidents.</p>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="badge">3</div>
+            <div>
+              <h4>Signal jumping</h4>
+              <p>Disrupts traffic order and can cause dangerous collisions at intersections.</p>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="badge">4</div>
+            <div>
+              <h4>Drunk driving</h4>
+              <p>Impaired judgment and reaction time make the road unsafe for everyone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="container section-card">
+        <h2 class="section-title">Quick Quiz</h2>
+        <p class="section-subtitle">
+          Check your understanding. Select one answer for each question, then click submit.
+        </p>
+
+        <div class="quiz" id="quizContainer"></div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+        </div>
+
+        <div class="score-box" id="scoreBox"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container section-card">
+        <h2 class="section-title">Conclusion</h2>
+        <p class="section-subtitle">
+          Traffic rules save lives, maintain discipline, and reflect our values in everyday life.
+          A responsible citizen follows them for the safety of self and others.
+        </p>
+        <div class="highlight">
+          “Small rules on the road create a safer society for everyone.”
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made for an Ethics and Values presentation topic on traffic rules.
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the main purpose of traffic rules?",
+        options: [
+          "To increase road noise",
+          "To ensure safety and order",
+          "To make travel slower",
+          "To punish everyone"
+        ],
+        answer: 1
+      },
+      {
+        question: "Which of these is an ethical reason to follow traffic rules?",
+        options: [
+          "Fear of being caught only",
+          "Respect for human life",
+          "To impress others",
+          "To waste time"
+        ],
+        answer: 1
+      },
+      {
+        question: "What can signal jumping cause?",
+        options: [
+          "Faster roads",
+          "Better discipline",
+          "Collisions and accidents",
+          "No effect"
+        ],
+        answer: 2
+      },
+      {
+        question: "Why should a helmet be worn?",
+        options: [
+          "It is optional decoration",
+          "It protects the head in accidents",
+          "It slows the rider",
+          "It is only for long trips"
+        ],
+        answer: 1
+      },
+      {
+        question: "What is the best conclusion from this topic?",
+        options: [
+          "Rules are unnecessary",
+          "Traffic rules are only for police",
+          "Rules protect lives and must be followed",
+          "Only drivers need rules"
+        ],
+        answer: 2
+      }
+    ];
+
+    const quizContainer = document.getElementById("quizContainer");
+    const scoreBox = document.getElementById("scoreBox");
+    const selections = {};
+
+    function renderQuiz() {
+      quizContainer.innerHTML = quizData.map((q, index) => `
+        <div class="quiz-card">
+          <h3>${index + 1}. ${q.question}</h3>
+          <div class="options">
+            ${q.options.map((opt, optIndex) => `
+              <div class="option" onclick="selectOption(${index}, ${optIndex}, this)">
+                ${opt}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectOption(questionIndex, optionIndex, element) {
+      selections[questionIndex] = optionIndex;
+
+      const card = element.closest(".quiz-card");
+      card.querySelectorAll(".option").forEach(opt => opt.classList.remove("selected"));
+      element.classList.add("selected");
+    }
+
+    function submitQuiz() {
+      let score = 0;
+
+      quizData.forEach((q, index) => {
+        if (selections[index] === q.answer) {
+          score++;
+        }
+      });
+
+      scoreBox.style.display = "block";
+      scoreBox.innerHTML = `You scored ${score} out of ${quizData.length}.`;
+
+      if (score === quizData.length) {
+        scoreBox.innerHTML += " Excellent!";
+      } else if (score >= 3) {
+        scoreBox.innerHTML += " Good job!";
+      } else {
+        scoreBox.innerHTML += " Try again and review the content above.";
+      }
+
+      scoreBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      for (const key in selections) delete selections[key];
+      scoreBox.style.display = "none";
+      scoreBox.textContent = "";
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
